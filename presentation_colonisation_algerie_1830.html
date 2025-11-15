@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاستعمار الفرنسي للجزائر 1830</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            direction: rtl;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, #006233 0%, #009a49 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .slide-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .slide-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .slide-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .content h3 {
+            color: #006233;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-right: 5px solid #d62828;
+            padding-right: 15px;
+        }
+
+        .content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content li {
+            background: #f8f9fa;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid #006233;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .content li strong {
+            color: #d62828;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .objective-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-right: 5px solid #006233;
+        }
+
+        .objective-card h4 {
+            color: #d62828;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .objective-card ul {
+            list-style: disc;
+            padding-right: 20px;
+        }
+
+        .objective-card li {
+            background: none;
+            border: none;
+            padding: 8px 0;
+            font-size: 1em;
+        }
+
+        .document-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #006233;
+        }
+
+        .document-section h4 {
+            color: #d62828;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .document-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            line-height: 1.8;
+            border-right: 4px solid #006233;
+        }
+
+        .questions {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .questions h5 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .questions ol {
+            padding-right: 20px;
+        }
+
+        .questions li {
+            background: none;
+            border: none;
+            padding: 8px 0;
+            color: #856404;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #006233;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: #009a49;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,98,51,0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            line-height: 2;
+            text-align: justify;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-right: 5px solid #d62828;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, #006233 0%, #009a49 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            line-height: 2;
+        }
+
+        .map-container, .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .map-container img, .image-container img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .pretexts-list li {
+            background: #ffe5e5 !important;
+            border-right: 4px solid #d62828 !important;
+        }
+
+        .flag-decoration {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(to bottom, #006233 50%, white 50%, white 50%, #d62828 50%);
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            .navigation, .slide-counter {
+                display: none;
+            }
+            .slide {
+                page-break-after: always;
+                display: flex !important;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
+    </div>
+
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h1>🇩🇿 الاستعمار الفرنسي للجزائر 1830 🇩🇿</h1>
+                <p>عرض تعليمي موجه لتلاميذ السنة الأولى ثانوي</p>
+                <p style="margin-top: 20px; font-size: 1em;">التاريخ والجغرافيا</p>
+            </div>
+            <div class="content" style="text-align: center; display: flex; align-items: center; justify-content: center;">
+                <div>
+                    <h2 style="color: #006233; font-size: 2.5em; margin: 30px 0;">دراسة تاريخية شاملة</h2>
+                    <p style="font-size: 1.3em; color: #666; line-height: 2;">
+                        الأسباب • الذرائع • الأهداف • الوثائق
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>📖 المقدمة</h2>
+            </div>
+            <div class="content">
+                <div class="intro-text">
+                    <p style="margin-bottom: 25px;">
+                        <strong style="color: #d62828; font-size: 1.2em;">الاستعمار الفرنسي للجزائر</strong> هو احتلال عسكري بدأ في <strong>5 جويلية 1830</strong> عندما نزلت القوات الفرنسية على شواطئ سيدي فرج غرب العاصمة الجزائرية.
+                    </p>
+                    <p style="margin-bottom: 25px;">
+                        استمر هذا الاحتلال <strong>132 سنة</strong> (1830-1962)، وكان من أطول وأقسى فترات الاستعمار في التاريخ الحديث.
+                    </p>
+                    <p style="margin-bottom: 25px;">
+                        <strong style="color: #006233;">الخلفية التاريخية:</strong> كانت الجزائر قبل الاحتلال دولة مستقلة تابعة اسمياً للدولة العثمانية، تتمتع بسيادة كاملة على أراضيها وتمتلك قوة بحرية معتبرة في البحر الأبيض المتوسط.
+                    </p>
+                    <p>
+                        جاء الاحتلال الفرنسي في سياق التوسع الاستعماري الأوروبي خلال القرن التاسع عشر، حيث سعت فرنسا لتعويض خسائرها في أوروبا ببناء إمبراطورية استعمارية.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Direct Causes -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>⚡ الأسباب الحقيقية المباشرة للاحتلال</h2>
+            </div>
+            <div class="content">
+                <ul>
+                    <li>
+                        <strong>حادثة المروحة (1827):</strong>
+                        ضرب الداي حسين (حاكم الجزائر) القنصل الفرنسي بالمروحة بعد رفض فرنسا سداد ديونها للجزائر. استغلت فرنسا هذا الحادث كذريعة مباشرة للهجوم.
+                    </li>
+                    <li>
+                        <strong>الديون المالية:</strong>
+                        كانت فرنسا مدينة للجزائر بمبالغ ضخمة من القمح والحبوب التي اشترتها خلال الحروب النابليونية، ورفضت السداد لسنوات طويلة.
+                    </li>
+                    <li>
+                        <strong>الأزمة السياسية الداخلية في فرنسا:</strong>
+                        كان الملك شارل العاشر يواجه أزمة سياسية حادة وشعبية متدنية، فاستخدم الحملة على الجزائر لتحويل انتباه الشعب الفرنسي وتعزيز شعبيته.
+                    </li>
+                    <li>
+                        <strong>الحصار البحري الفرنسي:</strong>
+                        فرضت فرنسا حصاراً بحرياً على الجزائر منذ 1827، مما أدى إلى توتر العلاقات وتصعيد الأزمة نحو المواجهة العسكرية.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Indirect Causes -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>🔍 الأسباب الحقيقية غير المباشرة</h2>
+            </div>
+            <div class="content">
+                <ul>
+                    <li>
+                        <strong>التنافس الاستعماري الأوروبي:</strong>
+                        كانت الدول الأوروبية (بريطانيا، فرنسا، إسبانيا) تتنافس على السيطرة على مناطق في إفريقيا والبحر المتوسط. أرادت فرنسا تأمين موقع استراتيجي قوي.
+                    </li>
+                    <li>
+                        <strong>الموقع الاستراتيجي للجزائر:</strong>
+                        تقع الجزائر في موقع متميز على البحر الأبيض المتوسط، مما يجعلها نقطة عبور مهمة للتجارة والسيطرة البحرية.
+                    </li>
+                    <li>
+                        <strong>ضعف الدولة العثمانية:</strong>
+                        كانت الدولة العثمانية في حالة ضعف وتراجع، مما شجع الدول الأوروبية على مهاجمة ولاياتها، ومنها الجزائر.
+                    </li>
+                    <li>
+                        <strong>الثروات الطبيعية:</strong>
+                        كانت فرنسا تعلم بوجود أراضٍ خصبة وثروات طبيعية في الجزائر يمكن استغلالها اقتصادياً.
+                    </li>
+                    <li>
+                        <strong>الرغبة في التوسع الإمبراطوري:</strong>
+                        سعت فرنسا لبناء إمبراطورية استعمارية واسعة لتعويض خسائرها في أوروبا بعد هزيمة نابليون.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: False Pretexts -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>❌ الأسباب غير الحقيقية (الذرائع المفتعلة)</h2>
+            </div>
+            <div class="content">
+                <h3>الذرائع التي روجت لها فرنسا لتبرير احتلالها:</h3>
+                <ul class="pretexts-list">
+                    <li>
+                        <strong>⚠️ ذريعة "القضاء على القرصنة":</strong>
+                        ادعت فرنسا أنها جاءت لحماية السفن الأوروبية من القرصنة في البحر المتوسط. <em>(الحقيقة: كانت القرصنة قد انتهت تقريباً، وكانت الجزائر دولة منظمة لها أسطول بحري نظامي)</em>
+                    </li>
+                    <li>
+                        <strong>⚠️ ذريعة "نشر الحضارة والتمدن":</strong>
+                        زعمت فرنسا أنها تحمل "رسالة حضارية" لتمدين الشعب الجزائري. <em>(الحقيقة: كانت الجزائر تمتلك حضارة عريقة ونظاماً تعليمياً وثقافياً متطوراً)</em>
+                    </li>
+                    <li>
+                        <strong>⚠️ ذريعة "حماية المسيحيين":</strong>
+                        ادعت فرنسا أنها تريد حماية الأقليات المسيحية في الجزائر. <em>(الحقيقة: كان المسيحيون يعيشون بأمان في الجزائر، والهدف الحقيقي كان الاستيلاء على الأراضي)</em>
+                    </li>
+                    <li>
+                        <strong>⚠️ ذريعة "الانتقام لشرف فرنسا":</strong>
+                        استخدمت حادثة المروحة كذريعة للانتقام، رغم أنها كانت حادثة دبلوماسية بسيطة تم تضخيمها. <em>(الحقيقة: كانت فرنسا تخطط للاحتلال قبل الحادثة بسنوات)</em>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Political Objectives -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>🎯 أهداف الاستعمار الفرنسي</h2>
+                <p>الأهداف السياسية</p>
+            </div>
+            <div class="content">
+                <ul>
+                    <li>
+                        <strong>تعزيز المكانة الدولية لفرنسا:</strong>
+                        استعادة هيبة فرنسا بعد هزيمة نابليون في أوروبا، وإثبات قوتها كدولة استعمارية كبرى.
+                    </li>
+                    <li>
+                        <strong>السيطرة على البحر المتوسط:</strong>
+                        التحكم في الطرق البحرية والتجارية في المتوسط، ومنافسة بريطانيا على النفوذ في المنطقة.
+                    </li>
+                    <li>
+                        <strong>إنشاء قاعدة استراتيجية:</strong>
+                        جعل الجزائر نقطة انطلاق للتوسع الاستعماري في باقي إفريقيا والمغرب العربي.
+                    </li>
+                    <li>
+                        <strong>إضعاف النفوذ العثماني:</strong>
+                        القضاء على الوجود العثماني في شمال إفريقيا وتقليص نفوذ الدولة العثمانية.
+                    </li>
+                    <li>
+                        <strong>حل الأزمة السياسية الداخلية:</strong>
+                        تحويل انتباه الشعب الفرنسي عن المشاكل الداخلية من خلال انتصار عسكري خارجي.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Economic Objectives -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>🎯 أهداف الاستعمار الفرنسي</h2>
+                <p>الأهداف الاقتصادية</p>
+            </div>
+            <div class="content">
+                <ul>
+                    <li>
+                        <strong>الاستيلاء على الأراضي الخصبة:</strong>
+                        نهب الأراضي الزراعية الغنية في السهول والوديان لصالح المعمرين الفرنسيين.
+                    </li>
+                    <li>
+                        <strong>استغلال الثروات الطبيعية:</strong>
+                        السيطرة على الموارد الطبيعية (المعادن، الفوسفات، البترول لاحقاً، الغابات).
+                    </li>
+                    <li>
+                        <strong>إنشاء سوق للمنتجات الفرنسية:</strong>
+                        جعل الجزائر سوقاً مضموناً لتصريف البضائع والمنتجات الصناعية الفرنسية.
+                    </li>
+                    <li>
+                        <strong>الحصول على المواد الأولية:</strong>
+                        استخراج المواد الخام الضرورية للصناعة الفرنسية بأسعار رخيصة أو مجاناً.
+                    </li>
+                    <li>
+                        <strong>التخلص من الديون:</strong>
+                        إلغاء الديون المستحقة للجزائر من خلال احتلالها والسيطرة على اقتصادها.
+                    </li>
+                    <li>
+                        <strong>استغلال اليد العاملة:</strong>
+                        استخدام الجزائريين كعمال بأجور زهيدة في المزارع والمناجم والمشاريع الفرنسية.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Social, Cultural & Military Objectives -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>🎯 أهداف الاستعمار الفرنسي</h2>
+                <p>الأهداف الاجتماعية والثقافية والعسكرية</p>
+            </div>
+            <div class="content">
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <h4>👥 الأهداف الاجتماعية</h4>
+                        <ul>
+                            <li>توطين المعمرين الفرنسيين في الجزائر</li>
+                            <li>تفكيك البنية الاجتماعية الجزائرية</li>
+                            <li>فرض نمط الحياة الفرنسي</li>
+                            <li>خلق طبقة موالية لفرنسا</li>
+                        </ul>
+                    </div>
+                    <div class="objective-card">
+                        <h4>📚 الأهداف الثقافية</h4>
+                        <ul>
+                            <li>محو الهوية العربية الإسلامية</li>
+                            <li>فرنسة التعليم واللغة</li>
+                            <li>تدمير المؤسسات التعليمية الجزائرية</li>
+                            <li>نشر الثقافة الفرنسية</li>
+                            <li>السيطرة على الأوقاف والمساجد</li>
+                        </ul>
+                    </div>
+                    <div class="objective-card">
+                        <h4>⚔️ الأهداف العسكرية</h4>
+                        <ul>
+                            <li>إنشاء قواعد عسكرية استراتيجية</li>
+                            <li>تجنيد الجزائريين في الجيش الفرنسي</li>
+                            <li>استخدام الجزائر كقاعدة للتوسع</li>
+                            <li>تأمين الحدود الجنوبية للمتوسط</li>
+                        </ul>
+                    </div>
+                    <div class="objective-card">
+                        <h4>🏛️ الأهداف الديموغرافية</h4>
+                        <ul>
+                            <li>تقليص عدد السكان الجزائريين</li>
+                            <li>زيادة عدد المستوطنين الأوروبيين</li>
+                            <li>تهجير السكان من أراضيهم</li>
+                            <li>جعل الجزائر "فرنسا الجديدة"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Document 1 -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>📄 الوثيقة الأولى: تقرير تاريخي</h2>
+            </div>
+            <div class="content">
+                <div class="document-section">
+                    <h4>مقتطف من تقرير اللجنة الفرنسية حول الجزائر (1833)</h4>
+                    <div class="document-content">
+                        "إن احتلال الجزائر ليس مجرد عملية عسكرية عابرة، بل هو مشروع استعماري شامل يهدف إلى جعل هذه الأرض امتداداً لفرنسا. يجب علينا الاستيلاء على الأراضي الخصبة، وتوطين المعمرين الفرنسيين، وإخضاع السكان الأصليين لسلطتنا الكاملة. إن الجزائر ستكون مصدراً للثروة والقوة لفرنسا، وسنعمل على محو كل ما يربط هؤلاء السكان بماضيهم وهويتهم."
+                    </div>
+                    <div class="questions">
+                        <h5>أسئلة الاستنتاج:</h5>
+                        <ol>
+                            <li>ما هي الأهداف الحقيقية للاحتلال الفرنسي حسب هذه الوثيقة؟</li>
+                            <li>ماذا يقصد التقرير بـ "محو كل ما يربط السكان بماضيهم وهويتهم"؟</li>
+                            <li>هل تؤكد هذه الوثيقة أن الاحتلال كان مخططاً له مسبقاً؟ وضح إجابتك.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Document 2 -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>📄 الوثيقة الثانية: شهادة مؤرخ</h2>
+            </div>
+            <div class="content">
+                <div class="document-section">
+                    <h4>من كتاب المؤرخ الفرنسي شارل روبير أجيرون</h4>
+                    <div class="document-content">
+                        "لم تكن حادثة المروحة سوى ذريعة واهية استغلتها فرنسا لتنفيذ مخطط كانت تعده منذ سنوات. فقد كانت الحكومة الفرنسية تبحث عن أي سبب لشن الحرب على الجزائر، والحصول على موطئ قدم في شمال إفريقيا. الحقيقة أن فرنسا كانت تطمع في ثروات الجزائر وموقعها الاستراتيجي، وكانت حادثة المروحة مجرد قشة استخدمتها لإشعال حرب مخطط لها."
+                        <br><br>
+                        <em>المصدر: Charles-Robert Ageron, "Histoire de l'Algérie contemporaine" (تاريخ الجزائر المعاصرة)</em>
+                    </div>
+                    <div class="questions">
+                        <h5>أسئلة الاستنتاج:</h5>
+                        <ol>
+                            <li>ما رأي المؤرخ في حادثة المروحة؟ هل كانت سبباً حقيقياً أم ذريعة؟</li>
+                            <li>ما هي الأسباب الحقيقية للاحتلال حسب هذا النص؟</li>
+                            <li>لماذا تعتبر شهادة هذا المؤرخ الفرنسي مهمة في دراسة الاحتلال؟</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Document 3 & 4 -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>📄 الوثيقة الثالثة والرابعة</h2>
+            </div>
+            <div class="content">
+                <div class="document-section">
+                    <h4>الوثيقة 3: خريطة الغزو الفرنسي للجزائر (1830-1847)</h4>
+                    <div class="map-container">
+                        <div style="background: #f8f9fa; padding: 40px; border-radius: 10px; border: 3px dashed #006233;">
+                            <p style="font-size: 1.2em; color: #666; margin-bottom: 20px;">
+                                <strong>وصف الخريطة:</strong>
+                            </p>
+                            <p style="text-align: right; line-height: 2;">
+                                خريطة توضح مراحل التوسع الفرنسي في الجزائر:<br>
+                                • 1830: نزول القوات في سيدي فرج واحتلال العاصمة<br>
+                                • 1830-1837: السيطرة على المدن الساحلية (وهران، عنابة، بجاية)<br>
+                                • 1837-1847: التوغل نحو الداخل ومقاومة الأمير عبد القادر<br>
+                                • الأسهم الحمراء: اتجاهات الحملات العسكرية الفرنسية
+                            </p>
+                        </div>
+                    </div>
+                    <div class="questions">
+                        <h5>أسئلة الاستنتاج:</h5>
+                        <ol>
+                            <li>ما هي المناطق التي احتلتها فرنسا أولاً؟ ولماذا برأيك؟</li>
+                            <li>كم استغرق احتلال كامل التراب الجزائري؟ ماذا يدل ذلك؟</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="document-section" style="margin-top: 20px;">
+                    <h4>الوثيقة 4: لوحة تاريخية - نزول القوات الفرنسية في سيدي فرج</h4>
+                    <div class="image-container">
+                        <div style="background: #f8f9fa; padding: 40px; border-radius: 10px; border: 3px dashed #d62828;">
+                            <p style="font-size: 1.2em; color: #666;">
+                                <strong>وصف اللوحة:</strong> لوحة تاريخية تصور نزول 37,000 جندي فرنسي على شاطئ سيدي فرج في 14 جوان 1830، بقيادة الجنرال دي بورمون، مع 83 سفينة حربية.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="questions">
+                        <h5>أسئلة الاستنتاج:</h5>
+                        <ol>
+                            <li>ما هي الوسائل العسكرية التي استخدمتها فرنسا؟</li>
+                            <li>ماذا يدل حجم الحملة على نوايا فرنسا؟</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Conclusion -->
+        <div class="slide">
+            <div class="flag-decoration"></div>
+            <div class="slide-header">
+                <h2>🎓 الخاتمة</h2>
+            </div>
+            <div class="content">
+                <div class="conclusion-box">
+                    <h3 style="margin-bottom: 30px; font-size: 2em;">خلاصة الدرس</h3>
+                    <p style="margin-bottom: 25px;">
+                        ✅ كان الاحتلال الفرنسي للجزائر عام 1830 نتيجة لمخطط استعماري مدروس، وليس مجرد رد فعل على حادثة عابرة.
+                    </p>
+                    <p style="margin-bottom: 25px;">
+                        ✅ استخدمت فرنسا ذرائع واهية (حادثة المروحة، القرصنة، الحضارة) لإخفاء أهدافها الحقيقية.
+                    </p>
+                    <p style="margin-bottom: 25px;">
+                        ✅ كانت الأهداف الحقيقية سياسية واقتصادية وثقافية: السيطرة على الثروات، التوسع الإمبراطوري، ومحو الهوية الجزائرية.
+                    </p>
+                    <p style="margin-bottom: 25px;">
+                        ✅ الوثائق التاريخية تؤكد أن الاحتلال كان مخططاً له مسبقاً وكان جزءاً من المشروع الاستعماري الأوروبي.
+                    </p>
+                    <p style="font-size: 1.4em; margin-top: 30px;">
+                        🇩🇿 <strong>تذكروا:</strong> دراسة التاريخ تساعدنا على فهم الحاضر وبناء المستقبل 🇩🇿
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">⏮️ السابق</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">التالي ⏭️</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                changeSlide(e.key === 'ArrowRight' ? -1 : 1); // Reversed for RTL
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
